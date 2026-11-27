@@ -14,6 +14,10 @@ class MainActivity : AppCompatActivity() {
     private var count = 0
     private lateinit var showCount: TextView
 
+    companion object {
+        private const val KEY_COUNT = "count"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -24,6 +28,16 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         showCount = findViewById(R.id.show_count)
+
+        if (savedInstanceState != null) {
+            count = savedInstanceState.getInt(KEY_COUNT)
+            showCount.text = count.toString()
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_COUNT, count)
     }
 
     fun showToast(view: View) {
